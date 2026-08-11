@@ -1,22 +1,22 @@
 <template>
   <view class="calendar-grid">
     <!-- 星期标题 -->
-    <view class="calendar-grid__weekdays">
+    <view class="calendar-grid__row">
       <view v-for="d in weekDays" :key="d" class="calendar-grid__weekday">
         {{ d }}
       </view>
     </view>
     <!-- 日期格子 -->
     <view class="calendar-grid__body">
-      <CalendarDay
-        v-for="(day, index) in grid"
-        :key="index"
-        :day="day"
-        :selectedDate="selectedDate"
-        :dots="getDotsForDate(day.date)"
-        @select="(date) => $emit('selectDate', date)"
-        @dblclick="(date) => $emit('dblclickDate', date)"
-      />
+      <view v-for="(day, index) in grid" :key="index" class="calendar-grid__cell">
+        <CalendarDay
+          :day="day"
+          :selectedDate="selectedDate"
+          :titles="getTitlesForDate(day.date)"
+          @select="(date) => $emit('selectDate', date)"
+          @dblclick="(date) => $emit('dblclickDate', date)"
+        />
+      </view>
     </view>
   </view>
 </template>
@@ -35,34 +35,24 @@ const props = defineProps({
 
 defineEmits(['selectDate', 'dblclickDate'])
 
-const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const weekDays = ['日', '一', '二', '三', '四', '五', '六']
 
 const grid = computed(() => buildCalendarGrid(props.year, props.month))
 
-// 日期到颜色 dots 的映射
-const dateColorMap = computed(() => {
+const dateTitlesMap = computed(() => {
   const map = {}
-  const colors = ['#FFD700', '#FF6B9D', '#4ECDC4', '#7BC67E', '#B388FF', '#FF8A65']
   for (const todo of props.todos) {
-    if (todo.date && !map[todo.date]) {
-      map[todo.date] = new Set()
-    }
     if (todo.date) {
-      // 根据该日期 todo 数量分配颜色
-      const idx = map[todo.date].size % colors.length
-      map[todo.date].add(colors[idx])
+      if (!map[todo.date]) map[todo.date] = []
+      map[todo.date].push(todo.title)
     }
   }
-  // 转换为数组，最多3个 dot
-  const result = {}
-  for (const [date, colorSet] of Object.entries(map)) {
-    result[date] = Array.from(colorSet).slice(0, 3)
-  }
-  return result
+  return map
 })
 
-function getDotsForDate(date) {
-  return dateColorMap.value[date] || []
+function getTitlesForDate(date) {
+  const titles = dateTitlesMap.value[date] || []
+  return titles.slice(0, 3)
 }
 </script>
 
@@ -71,25 +61,25 @@ function getDotsForDate(date) {
   margin-bottom: var(--nb-gap);
 }
 
-.calendar-grid__weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  margin-bottom: 4px;
+.calendar-grid__row {
+  display: flex;
 }
 
 .calendar-grid__weekday {
+  flex: 1;
   text-align: center;
   font-weight: 800;
-  font-size: 12px;
-  text-transform: uppercase;
+  font-size: 24rpx;
   color: #888;
-  padding: 4px 0;
+  padding: 6rpx 0;
 }
 
 .calendar-grid__body {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-grid__cell {
+  width: calc(100% / 7);
 }
 </style>

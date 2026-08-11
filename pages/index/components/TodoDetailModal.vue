@@ -1,58 +1,52 @@
 <template>
   <view class="modal-overlay" @click="$emit('close')">
     <view class="modal-content nb-card" @click.stop>
-      <!-- Header -->
       <view class="detail-header">
-        <view class="nb-btn detail-close-btn" @click="$emit('close')">← Back</view>
+        <view class="nb-btn detail-close-btn" @click="$emit('close')">← 返回</view>
         <view class="detail-actions">
-          <view class="nb-btn detail-edit-btn" @click="$emit('edit', todo)">Edit</view>
-          <view class="nb-btn detail-delete-btn" @click="confirmDelete">Delete</view>
+          <view class="nb-btn detail-edit-btn" @click="$emit('edit', todo)">编辑</view>
+          <view class="nb-btn detail-delete-btn" @click="confirmDelete">删除</view>
         </view>
       </view>
 
-      <!-- 状态标签 -->
       <view class="detail-status" :class="todo.completed ? 'detail-status--done' : 'detail-status--open'">
-        {{ todo.completed ? '✓ Completed' : '○ Open' }}
+        {{ todo.completed ? '✓ 已完成' : '○ 待完成' }}
       </view>
 
-      <!-- 标题 -->
       <text class="detail-title" :class="{ 'detail-title--completed': todo.completed }">
         {{ todo.title }}
       </text>
 
-      <!-- 元信息 -->
       <view class="detail-meta">
         <view class="detail-meta-item" style="background-color: var(--nb-yellow-light);">
-          <text class="detail-meta-label">Date</text>
+          <text class="detail-meta-label">日期</text>
           <text class="detail-meta-value">{{ todo.date }}</text>
         </view>
         <view v-if="todo.time" class="detail-meta-item" style="background-color: var(--nb-blue-light);">
-          <text class="detail-meta-label">Time</text>
+          <text class="detail-meta-label">时间</text>
           <text class="detail-meta-value">{{ todo.time }}</text>
         </view>
         <view class="detail-meta-item" style="background-color: var(--nb-purple-light);">
-          <text class="detail-meta-label">Created</text>
+          <text class="detail-meta-label">创建时间</text>
           <text class="detail-meta-value">{{ createdDate }}</text>
         </view>
       </view>
 
-      <!-- 正文 -->
       <view v-if="todo.body" class="detail-body-wrap">
-        <text class="detail-body-label">Details</text>
+        <text class="detail-body-label">详细内容</text>
         <text class="detail-body">{{ todo.body }}</text>
       </view>
       <view v-else class="detail-body-wrap">
-        <text class="detail-body-empty">No additional details</text>
+        <text class="detail-body-empty">暂无详细描述</text>
       </view>
 
-      <!-- 底部操作 -->
       <view class="detail-footer">
         <view
           class="nb-btn detail-toggle-btn"
           :class="todo.completed ? 'detail-toggle-btn--undo' : 'detail-toggle-btn--done'"
           @click="$emit('toggle', todo.id)"
         >
-          {{ todo.completed ? '↩ Mark as Undone' : '✓ Mark as Done' }}
+          {{ todo.completed ? '↩ 标记为未完成' : '✓ 标记为已完成' }}
         </view>
       </view>
     </view>
@@ -69,8 +63,8 @@ const props = defineProps({
 const emit = defineEmits(['close', 'edit', 'delete', 'toggle'])
 
 const createdDate = computed(() => {
-  if (!props.todo.createdAt) return 'Unknown'
-  return new Date(props.todo.createdAt).toLocaleDateString('en-US', {
+  if (!props.todo.createdAt) return '未知'
+  return new Date(props.todo.createdAt).toLocaleDateString('zh-CN', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -81,10 +75,10 @@ const createdDate = computed(() => {
 
 function confirmDelete() {
   uni.showModal({
-    title: 'Delete Todo',
-    content: `Are you sure you want to delete "${props.todo.title}"?`,
-    confirmText: 'Delete',
-    cancelText: 'Cancel',
+    title: '删除待办',
+    content: `确定要删除"${props.todo.title}"吗？`,
+    confirmText: '删除',
+    cancelText: '取消',
     confirmColor: '#FF6B9D',
     success: (res) => {
       if (res.confirm) {
@@ -118,6 +112,7 @@ function confirmDelete() {
   padding: 20px;
   background: #fff;
   margin-bottom: 40px;
+  box-sizing: border-box;
 }
 
 .detail-header {
@@ -153,7 +148,6 @@ function confirmDelete() {
   padding: 4px 12px;
   border: 2px solid var(--nb-black);
   margin-bottom: 14px;
-  text-transform: uppercase;
 }
 
 .detail-status--open {
@@ -190,15 +184,12 @@ function confirmDelete() {
 .detail-meta-item {
   padding: 8px 12px;
   border: 2px solid var(--nb-black);
-  border-radius: var(--nb-radius);
 }
 
 .detail-meta-label {
   display: block;
   font-size: 10px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   margin-bottom: 2px;
 }
 
@@ -212,13 +203,13 @@ function confirmDelete() {
   padding: 14px;
   border: var(--nb-border);
   background: #fafafa;
+  box-sizing: border-box;
 }
 
 .detail-body-label {
   display: block;
   font-size: 11px;
   font-weight: 800;
-  text-transform: uppercase;
   margin-bottom: 8px;
   color: #888;
 }
@@ -235,7 +226,6 @@ function confirmDelete() {
   font-size: 14px;
   color: #ccc;
   font-weight: 600;
-  font-style: italic;
 }
 
 .detail-footer {
@@ -248,6 +238,7 @@ function confirmDelete() {
   text-align: center;
   font-size: 14px;
   padding: 12px;
+  box-sizing: border-box;
 }
 
 .detail-toggle-btn--done {

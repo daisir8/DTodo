@@ -15,6 +15,12 @@
 <style>
 	/* 每个页面公共css */
 
+	/* 全局 border-box - mini-program 中 box-sizing 不可继承 */
+	view, text, input, textarea, button, scroll-view, image, navigator,
+	view::before, view::after {
+		box-sizing: border-box;
+	}
+
 	page {
 		/* Neo-brutalism 色彩 */
 		--nb-bg: #FFFDF7;

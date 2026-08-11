@@ -5,7 +5,7 @@
       <text class="calendar-header__title">{{ title }}</text>
       <view class="nb-btn" @click="$emit('nextMonth')">▶</view>
     </view>
-    <view class="nb-btn calendar-header__today" @click="$emit('goToday')">Today</view>
+    <view class="nb-btn calendar-header__today" @click="$emit('goToday')">今天</view>
   </view>
 </template>
 
@@ -20,11 +20,11 @@ const props = defineProps({
 defineEmits(['prevMonth', 'nextMonth', 'goToday'])
 
 const monthNames = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
+  '一月', '二月', '三月', '四月', '五月', '六月',
+  '七月', '八月', '九月', '十月', '十一月', '十二月'
 ]
 
-const title = computed(() => `${monthNames[props.month]} ${props.year}`)
+const title = computed(() => `${props.year}年 ${monthNames[props.month]}`)
 </script>
 
 <style scoped>
@@ -47,9 +47,8 @@ const title = computed(() => `${monthNames[props.month]} ${props.year}`)
 .calendar-header__title {
   font-size: 22px;
   font-weight: 800;
-  min-width: 200px;
+  min-width: 220px;
   text-align: center;
-  letter-spacing: -0.5px;
 }
 
 .calendar-header__today {

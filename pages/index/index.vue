@@ -15,21 +15,23 @@
       :month="currentMonth"
       :selectedDate="selectedDate"
       :todos="todos"
-      @selectDate="selectDate"
+      @selectDate="openDayPanel"
       @dblclickDate="openTimeline"
     />
 
+    <!-- 底部弹出面板：当日待办列表 -->
     <DayColumn
+      v-if="showDayPanel"
       :selectedDate="selectedDate"
       :todos="todos"
       :searchQuery="searchQuery"
       @create="openCreateForm"
       @view="viewTodo"
       @toggle="toggleTodo"
+      @close="showDayPanel = false"
     />
 
-    <view class="app-shell__spacer"></view>
-
+    <!-- 创建/编辑表单 -->
     <TodoFormModal
       v-if="showCreateForm"
       :todo="editingTodo"
@@ -38,6 +40,7 @@
       @save="handleSave"
     />
 
+    <!-- 详情查看 -->
     <TodoDetailModal
       v-if="viewingTodo"
       :todo="viewingTodo"
@@ -47,6 +50,7 @@
       @toggle="toggleTodo"
     />
 
+    <!-- 时间线 -->
     <TimelineView
       v-if="showTimeline"
       :date="timelineDate"
@@ -90,6 +94,7 @@ export default {
       viewingTodo: null,
       editingTodo: null,
       showCreateForm: false,
+      showDayPanel: false,
       showTimeline: false,
       timelineDate: todayStr()
     }
@@ -135,6 +140,10 @@ export default {
     },
     selectDate(date) {
       this.selectedDate = date
+    },
+    openDayPanel(date) {
+      this.selectedDate = date
+      this.showDayPanel = true
     },
     openCreateForm() {
       this.editingTodo = null
@@ -215,9 +224,5 @@ export default {
   background-color: var(--nb-bg);
   max-width: 600px;
   margin: 0 auto;
-}
-
-.app-shell__spacer {
-  height: 40px;
 }
 </style>

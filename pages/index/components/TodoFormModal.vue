@@ -2,71 +2,73 @@
   <view class="modal-overlay" @click="$emit('close')">
     <view class="modal-content nb-card" @click.stop>
       <view class="modal-header">
-        <text class="modal-title">{{ isEdit ? 'Edit Todo' : 'New Todo' }}</text>
+        <text class="modal-title">{{ isEdit ? '编辑待办' : '新建待办' }}</text>
         <view class="nb-btn modal-close-btn" @click="$emit('close')">✕</view>
       </view>
 
       <view class="form-group">
-        <text class="form-label">Title *</text>
+        <text class="form-label">标题 *</text>
         <input
           class="form-input"
           type="text"
-          placeholder="What needs to be done?"
-          v-model="form.title"
+          placeholder="要做什么？"
+          :value="formTitle"
+          @input="formTitle = $event.detail.value"
           placeholder-style="color: #ccc; font-weight: 600;"
         />
       </view>
 
       <view class="form-group">
-        <text class="form-label">Body</text>
+        <text class="form-label">详情</text>
         <textarea
           class="form-textarea"
-          placeholder="Add details..."
-          v-model="form.body"
+          placeholder="添加详细描述..."
+          :value="formBody"
+          @input="formBody = $event.detail.value"
           placeholder-style="color: #ccc; font-weight: 600;"
         />
       </view>
 
       <view class="form-row">
         <view class="form-group form-group--half">
-          <text class="form-label">Date</text>
+          <text class="form-label">日期</text>
           <input
             class="form-input"
             type="text"
             placeholder="YYYY-MM-DD"
-            v-model="form.date"
-            @change="onDateInput"
+            :value="formDate"
+            @input="formDate = $event.detail.value"
             placeholder-style="color: #ccc; font-weight: 600;"
           />
         </view>
         <view class="form-group form-group--half">
-          <text class="form-label">Time (optional)</text>
+          <text class="form-label">时间（可选）</text>
           <input
             class="form-input"
             type="text"
             placeholder="HH:mm"
-            v-model="form.time"
-            @change="onTimeInput"
+            :value="formTime"
+            @input="formTime = $event.detail.value"
             placeholder-style="color: #ccc; font-weight: 600;"
           />
         </view>
       </view>
 
-      <view v-if="error" class="form-error">{{ error }}</view>
+      <view v-if="errorMsg" class="form-error">{{ errorMsg }}</view>
 
       <view class="modal-actions">
-        <view class="nb-btn modal-cancel-btn" @click="$emit('close')">Cancel</view>
+        <view class="nb-btn modal-cancel-btn" @click="$emit('close')">取消</view>
         <view
           class="nb-btn modal-save-btn"
           @click="handleSave"
-        >{{ isEdit ? 'Update' : 'Create' }}</view>
+        >{{ isEdit ? '更新' : '创建' }}</view>
       </view>
     </view>
   </view>
 </template>
 
 <script setup>
-import { reactive, computed } from 'vue'
+import { ref, computed } from 'vue'
 
 const props = defineProps({
   todo: { type: Object, default: null },
@@ -77,43 +79,32 @@ const emit = defineEmits(['close', 'save'])
 
 const isEdit = computed(() => !!props.todo)
 
-const form = reactive({
-  title: props.todo ? props.todo.title : '',
-  body: props.todo ? (props.todo.body || '') : '',
-  date: props.todo ? props.todo.date : props.defaultDate,
-  time: props.todo ? (props.todo.time || '') : ''
-})
-
-const error = reactive({ value: '' })
-
-function onDateInput(e) {
-  form.date = e.detail.value || ''
-}
-
-function onTimeInput(e) {
-  form.time = e.detail.value || ''
-}
+const formTitle = ref(props.todo ? props.todo.title : '')
+const formBody = ref(props.todo ? (props.todo.body || '') : '')
+const formDate = ref(props.todo ? props.todo.date : props.defaultDate)
+const formTime = ref(props.todo ? (props.todo.time || '') : '')
+const errorMsg = ref('')
 
 function handleSave() {
-  const title = form.title.trim()
+  const title = formTitle.value.trim()
   if (!title) {
-    error.value = 'Title is required'
+    errorMsg.value = '请输入标题'
     return
   }
-  const date = form.date.trim()
+  const date = formDate.value.trim()
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    error.value = 'Valid date (YYYY-MM-DD) is required'
+    errorMsg.value = '请输入正确的日期格式 (YYYY-MM-DD)'
     return
   }
-  const time = form.time.trim()
+  const time = formTime.value.trim()
   if (time && !/^\d{2}:\d{2}$/.test(time)) {
-    error.value = 'Time must be in HH:mm format or leave it empty'
+    errorMsg.value = '时间格式应为 HH:mm，或留空'
     return
   }
-  error.value = ''
+  errorMsg.value = ''
   emit('save', {
     title,
-    body: form.body.trim(),
+    body: formBody.value.trim(),
     date,
     time: time || ''
   })
@@ -140,6 +131,7 @@ function handleSave() {
   max-width: 480px;
   padding: 20px;
   background: #fff;
+  box-sizing: border-box;
 }
 
 .modal-header {
@@ -164,10 +156,12 @@ function handleSave() {
 .form-group {
   margin-bottom: 14px;
   flex: 1;
+  min-width: 0;
 }
 
 .form-group--half {
   flex: 1;
+  min-width: 0;
 }
 
 .form-row {
@@ -180,7 +174,6 @@ function handleSave() {
   font-weight: 800;
   font-size: 13px;
   margin-bottom: 6px;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
@@ -191,11 +184,10 @@ function handleSave() {
   padding: 0 12px;
   font-size: 15px;
   font-weight: 600;
-  font-family: var(--nb-font);
   background: #fff;
-  border-radius: var(--nb-radius);
   box-shadow: var(--nb-shadow-sm);
   outline: none;
+  box-sizing: border-box;
 }
 
 .form-textarea {
@@ -205,22 +197,20 @@ function handleSave() {
   padding: 10px 12px;
   font-size: 15px;
   font-weight: 600;
-  font-family: var(--nb-font);
   background: #fff;
-  border-radius: var(--nb-radius);
   box-shadow: var(--nb-shadow-sm);
   outline: none;
-  resize: vertical;
+  box-sizing: border-box;
 }
 
 .form-error {
-  color: var(--nb-pink);
+  color: #d63031;
   font-weight: 800;
   font-size: 13px;
   margin-bottom: 10px;
   padding: 8px;
-  background: var(--nb-pink-light);
-  border: 2px solid var(--nb-pink);
+  background: #ffe0e0;
+  border: 2px solid #d63031;
 }
 
 .modal-actions {

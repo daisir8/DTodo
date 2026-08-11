@@ -1,36 +1,32 @@
 <template>
   <view class="timeline-overlay">
-    <!-- Header -->
     <view class="timeline-header">
       <view class="timeline-header__left">
-        <view class="nb-btn" @click="$emit('close')">← Back</view>
-        <text class="timeline-header__title">Timeline</text>
+        <view class="nb-btn" @click="$emit('close')">← 返回</view>
+        <text class="timeline-header__title">时间线</text>
       </view>
       <view class="timeline-header__toggle">
         <view
           class="timeline-toggle-btn"
           :class="{ 'timeline-toggle-btn--active': !showAllDays }"
           @click="showAllDays = false"
-        >Day</view>
+        >单日</view>
         <view
           class="timeline-toggle-btn"
           :class="{ 'timeline-toggle-btn--active': showAllDays }"
           @click="showAllDays = true"
-        >All</view>
+        >全部</view>
       </view>
     </view>
 
-    <!-- 空状态 -->
     <view v-if="displayTodos.length === 0" class="timeline-empty">
-      <text class="timeline-empty__text">No todos with time set</text>
-      <text class="timeline-empty__hint">Add time to your todos to see them on the timeline</text>
+      <text class="timeline-empty__text">没有设置时间的待办</text>
+      <text class="timeline-empty__hint">为待办添加时间后，即可在此查看时间线</text>
     </view>
 
-    <!-- 时间线 -->
     <scroll-view class="timeline-scroll" scroll-y>
       <view class="timeline-list">
         <template v-for="(group, gIdx) in groupedTodos" :key="group.date">
-          <!-- 日期分隔线 -->
           <view v-if="showAllDays" class="timeline-date-divider">
             <view class="timeline-date-divider__line"></view>
             <view class="timeline-date-divider__badge">{{ group.date }}</view>
@@ -48,7 +44,6 @@
           />
         </template>
       </view>
-
       <view class="timeline-spacer"></view>
     </scroll-view>
   </view>
@@ -67,7 +62,6 @@ defineEmits(['close', 'viewTodo'])
 
 const showAllDays = ref(false)
 
-// 只显示有时间且未删除的 todo，按日期和时间排序
 const displayTodos = computed(() => {
   let result = props.todos.filter(t => t.time)
   if (!showAllDays.value && props.date) {
@@ -80,7 +74,6 @@ const displayTodos = computed(() => {
   })
 })
 
-// 按日期分组
 const groupedTodos = computed(() => {
   const groups = []
   let currentDate = null
@@ -140,7 +133,6 @@ const groupedTodos = computed(() => {
   padding: 6px 16px;
   font-weight: 800;
   font-size: 13px;
-  cursor: pointer;
   background: #fff;
   border-right: 2px solid var(--nb-black);
 }
@@ -150,10 +142,6 @@ const groupedTodos = computed(() => {
 }
 
 .timeline-toggle-btn--active {
-  background: var(--nb-yellow);
-}
-
-.timeline-toggle-btn:active {
   background: var(--nb-yellow);
 }
 

@@ -5,7 +5,7 @@
       <input
         class="search-bar__input"
         type="text"
-        placeholder="Search todos..."
+        placeholder="搜索待办..."
         :value="modelValue"
         @input="onInput"
         placeholder-style="color: #bbb; font-weight: 600;"
@@ -16,8 +16,6 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
 const props = defineProps({
   modelValue: { type: String, default: '' }
 })
@@ -51,7 +49,6 @@ function clear() {
   box-shadow: var(--nb-shadow);
   background: #fff;
   padding: 0 14px;
-  border-radius: var(--nb-radius);
 }
 
 .search-bar__icon {
@@ -67,7 +64,6 @@ function clear() {
   background: transparent;
   border: none;
   outline: none;
-  font-family: var(--nb-font);
   color: var(--nb-black);
 }
 
@@ -79,8 +75,6 @@ function clear() {
   justify-content: center;
   font-weight: 800;
   font-size: 14px;
-  cursor: pointer;
-  border-radius: 50%;
   background: #eee;
 }
 </style>

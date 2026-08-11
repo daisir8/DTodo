@@ -53,11 +53,11 @@ const truncatedBody = computed(() => {
   align-items: center;
   justify-content: space-between;
   padding: 12px;
-  cursor: pointer;
   transition: all 0.1s ease;
   border-left-width: 6px;
   border-left-style: solid;
   margin-bottom: var(--nb-gap);
+  box-sizing: border-box;
 }
 
 .todo-item--completed {

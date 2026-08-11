@@ -11,13 +11,13 @@
     @dblclick="$emit('dblclick', day.date)"
   >
     <text class="calendar-day__number">{{ dayNumber }}</text>
-    <view v-if="dots.length > 0" class="calendar-day__dots">
-      <view
-        v-for="(dot, i) in dots"
+    <view v-if="titles.length > 0" class="calendar-day__titles">
+      <text
+        v-for="(t, i) in titles"
         :key="i"
-        class="calendar-day__dot"
-        :style="{ backgroundColor: dot }"
-      />
+        class="calendar-day__title"
+        :style="{ color: colors[i % colors.length] }"
+      >{{ t }}</text>
     </view>
   </view>
 </template>
@@ -28,10 +28,12 @@ import { computed } from 'vue'
 const props = defineProps({
   day: { type: Object, required: true },
   selectedDate: { type: String, default: '' },
-  dots: { type: Array, default: () => [] } // 颜色数组
+  titles: { type: Array, default: () => [] }
 })
 
 defineEmits(['select', 'dblclick'])
+
+const colors = ['#e67e22', '#e74c3c', '#2980b9', '#27ae60', '#8e44ad', '#c0392b']
 
 const dayNumber = computed(() => {
   const parts = props.day.date.split('-')
@@ -43,16 +45,16 @@ const isSelected = computed(() => props.day.date === props.selectedDate)
 
 <style scoped>
 .calendar-day {
-  height: 80rpx;
+  height: 200rpx;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
   border: 2px solid transparent;
   position: relative;
   font-weight: 800;
-  font-size: 26rpx;
   transition: all 0.1s ease;
+  padding: 8rpx 10rpx;
+  overflow: hidden;
 }
 
 .calendar-day--current-month {
@@ -64,7 +66,7 @@ const isSelected = computed(() => props.day.date === props.selectedDate)
 }
 
 .calendar-day--today {
-  background-color: var(--nb-yellow);
+  background-color: var(--nb-yellow-light);
   border-color: var(--nb-black);
 }
 
@@ -72,8 +74,8 @@ const isSelected = computed(() => props.day.date === props.selectedDate)
   background-color: var(--nb-pink-light);
   border-color: var(--nb-black);
   box-shadow: var(--nb-shadow-sm);
-  transform: scale(1.05);
-  z-index: 1;
+  transform: scale(1.03);
+  z-index: 2;
 }
 
 .calendar-day--selected.calendar-day--today {
@@ -81,23 +83,32 @@ const isSelected = computed(() => props.day.date === props.selectedDate)
 }
 
 .calendar-day:active {
-  transform: scale(0.92);
+  transform: scale(0.95);
 }
 
 .calendar-day__number {
-  line-height: 1;
+  font-size: 28rpx;
+  line-height: 1.3;
+  margin-bottom: 4rpx;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
-.calendar-day__dots {
+.calendar-day__titles {
   display: flex;
-  gap: 3px;
-  margin-top: 3px;
+  flex-direction: column;
+  gap: 3rpx;
+  width: 100%;
+  overflow: hidden;
+  flex: 1;
 }
 
-.calendar-day__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1px solid var(--nb-black);
+.calendar-day__title {
+  font-size: 20rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 </style>

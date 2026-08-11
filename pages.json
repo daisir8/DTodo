@@ -3,7 +3,7 @@
 		{
 			"path": "pages/index/index",
 			"style": {
-				"navigationBarTitleText": "DTodo",
+				"navigationBarTitleText": "待办日历",
 				"navigationBarBackgroundColor": "#FFD700",
 				"navigationBarTextStyle": "black"
 			}
@@ -11,7 +11,7 @@
 	],
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
-		"navigationBarTitleText": "DTodo",
+		"navigationBarTitleText": "待办日历",
 		"navigationBarBackgroundColor": "#FFFDF7",
 		"backgroundColor": "#FFFDF7"
 	},
